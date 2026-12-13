@@ -1,0 +1,1510 @@
+{
+  "info": {
+    "name": "Gestion Foyer",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Tests de l'API Gestion Foyer. Exécuter dans l'ordre des dossiers (ids supposés : 1, 2...)."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8089"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - Université",
+      "item": [
+        {
+          "name": "Add université",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Add université - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/universite/add-universite",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "universite",
+                "add-universite"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomUniversite\": \"ESPRIT\",\n  \"adresse\": \"Ariana, Tunis\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Retrieve all",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Retrieve all - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/universite/retrieve-all-universites",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "universite",
+                "retrieve-all-universites"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Retrieve by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Retrieve by id - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/universite/retrieve-universite/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "universite",
+                "retrieve-universite",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Update - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/universite/update-universite",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "universite",
+                "update-universite"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idUniversite\": 1,\n  \"nomUniversite\": \"ESPRIT\",\n  \"adresse\": \"Ghazela, Ariana\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Affecter foyer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Affecter foyer - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/universite/affecter-foyer/1/ESPRIT",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "universite",
+                "affecter-foyer",
+                "1",
+                "ESPRIT"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Désaffecter foyer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Désaffecter foyer - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/universite/desaffecter-foyer/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "universite",
+                "desaffecter-foyer",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remove",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Remove - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/universite/remove-universite/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "universite",
+                "remove-universite",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Foyer",
+      "item": [
+        {
+          "name": "Ajouter foyer + blocs + affecter université",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Ajouter foyer + blocs + affecter université - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/foyer/ajouter-foyer-affecter-universite/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "foyer",
+                "ajouter-foyer-affecter-universite",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomFoyer\": \"Foyer A\",\n  \"capaciteFoyer\": 100,\n  \"blocs\": [\n    {\n      \"nomBloc\": \"BlocA\",\n      \"capaciteBloc\": 30\n    },\n    {\n      \"nomBloc\": \"BlocB\",\n      \"capaciteBloc\": 30\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Add foyer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Add foyer - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/foyer/add-foyer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "foyer",
+                "add-foyer"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomFoyer\": \"Foyer B\",\n  \"capaciteFoyer\": 50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Retrieve all",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Retrieve all - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/foyer/retrieve-all-foyers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "foyer",
+                "retrieve-all-foyers"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Retrieve by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Retrieve by id - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/foyer/retrieve-foyer/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "foyer",
+                "retrieve-foyer",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Update - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/foyer/update-foyer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "foyer",
+                "update-foyer"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idFoyer\": 1,\n  \"nomFoyer\": \"Foyer A modifié\",\n  \"capaciteFoyer\": 120\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Remove",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Remove - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/foyer/remove-foyer/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "foyer",
+                "remove-foyer",
+                "2"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Bloc",
+      "item": [
+        {
+          "name": "Add bloc",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Add bloc - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/bloc/add-bloc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bloc",
+                "add-bloc"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomBloc\": \"BlocC\",\n  \"capaciteBloc\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Retrieve all",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Retrieve all - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bloc/retrieve-blocs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bloc",
+                "retrieve-blocs"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Retrieve by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Retrieve by id - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bloc/retrieve-bloc/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bloc",
+                "retrieve-bloc",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Update - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/bloc/update-bloc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bloc",
+                "update-bloc"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idBloc\": 1,\n  \"nomBloc\": \"BlocA\",\n  \"capaciteBloc\": 40\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Affecter chambres à un bloc",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Affecter chambres à un bloc - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/bloc/affecter-chambres/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bloc",
+                "affecter-chambres",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  101,\n  102,\n  103\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Remove",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Remove - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bloc/remove-bloc/3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bloc",
+                "remove-bloc",
+                "3"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 - Chambre",
+      "item": [
+        {
+          "name": "Add chambre 101 SIMPLE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Add chambre 101 SIMPLE - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chambre/add-chambre",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chambre",
+                "add-chambre"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroChambre\": 101,\n  \"typeC\": \"SIMPLE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Add chambre 102 DOUBLE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Add chambre 102 DOUBLE - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chambre/add-chambre",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chambre",
+                "add-chambre"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroChambre\": 102,\n  \"typeC\": \"DOUBLE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Add chambre 103 TRIPLE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Add chambre 103 TRIPLE - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chambre/add-chambre",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chambre",
+                "add-chambre"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroChambre\": 103,\n  \"typeC\": \"TRIPLE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Retrieve all",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Retrieve all - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chambre/retrieve-all-chambres",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chambre",
+                "retrieve-all-chambres"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Retrieve by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Retrieve by id - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chambre/retrieve-chambre/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chambre",
+                "retrieve-chambre",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Update - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chambre/update-chambre",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chambre",
+                "update-chambre"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idChambre\": 1,\n  \"numeroChambre\": 101,\n  \"typeC\": \"DOUBLE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Par université",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Par université - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chambre/par-universite/ESPRIT",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chambre",
+                "par-universite",
+                "ESPRIT"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Par bloc et type (JPQL)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Par bloc et type (JPQL) - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chambre/par-bloc-type-jpql/1/DOUBLE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chambre",
+                "par-bloc-type-jpql",
+                "1",
+                "DOUBLE"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Par bloc et type (Keywords)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Par bloc et type (Keywords) - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chambre/par-bloc-type-keywords/1/DOUBLE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chambre",
+                "par-bloc-type-keywords",
+                "1",
+                "DOUBLE"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Non réservées par université et type",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Non réservées par université et type - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chambre/non-reservees/ESPRIT/SIMPLE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chambre",
+                "non-reservees",
+                "ESPRIT",
+                "SIMPLE"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remove",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Remove - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chambre/remove-chambre/3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chambre",
+                "remove-chambre",
+                "3"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 - Etudiant",
+      "item": [
+        {
+          "name": "Add étudiants",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Add étudiants - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/etudiant/add-etudiants",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "etudiant",
+                "add-etudiants"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"nomEt\": \"Ben Ali\",\n    \"prenomEt\": \"Ali\",\n    \"cin\": 12345678,\n    \"ecole\": \"ESPRIT\",\n    \"dateNaissance\": \"2002-05-10\"\n  },\n  {\n    \"nomEt\": \"Trabelsi\",\n    \"prenomEt\": \"Sara\",\n    \"cin\": 87654321,\n    \"ecole\": \"ESPRIT\",\n    \"dateNaissance\": \"2003-02-21\"\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Retrieve all",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Retrieve all - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/etudiant/retrieve-all-etudiants",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "etudiant",
+                "retrieve-all-etudiants"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Retrieve by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Retrieve by id - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/etudiant/retrieve-etudiant/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "etudiant",
+                "retrieve-etudiant",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Update - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/etudiant/update-etudiant",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "etudiant",
+                "update-etudiant"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idEtudiant\": 1,\n  \"nomEt\": \"Ben Ali\",\n  \"prenomEt\": \"Ali\",\n  \"cin\": 12345678,\n  \"ecole\": \"ISG\",\n  \"dateNaissance\": \"2002-05-10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Remove",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Remove - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/etudiant/remove-etudiant/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "etudiant",
+                "remove-etudiant",
+                "2"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 - Réservation",
+      "item": [
+        {
+          "name": "Ajouter réservation (bloc 1, cin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Ajouter réservation (bloc 1, cin) - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservation/ajouter-reservation/1/12345678",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservation",
+                "ajouter-reservation",
+                "1",
+                "12345678"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Retrieve all",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Retrieve all - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservation/retrieve-all-reservations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservation",
+                "retrieve-all-reservations"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Retrieve by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Retrieve by id - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservation/retrieve-reservation/101-BlocA-2026",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservation",
+                "retrieve-reservation",
+                "101-BlocA-2026"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add réservation brute",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Add réservation brute - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservation/add-reservation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservation",
+                "add-reservation"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idReservation\": \"999-BlocA-2026\",\n  \"anneeUniversitaire\": \"2026-09-01\",\n  \"estValide\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Update - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservation/update-reservation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservation",
+                "update-reservation"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idReservation\": \"999-BlocA-2026\",\n  \"anneeUniversitaire\": \"2026-09-01\",\n  \"estValide\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Par année universitaire et université",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Par année universitaire et université - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservation/par-annee-universite?anneeUniversite=2026-09-01&nomUniversite=ESPRIT",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservation",
+                "par-annee-universite"
+              ],
+              "query": [
+                {
+                  "key": "anneeUniversite",
+                  "value": "2026-09-01"
+                },
+                {
+                  "key": "nomUniversite",
+                  "value": "ESPRIT"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Annuler réservation (cin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Annuler réservation (cin) - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservation/annuler-reservation/12345678",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservation",
+                "annuler-reservation",
+                "12345678"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remove",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Remove - statut 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservation/remove-reservation/999-BlocA-2026",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservation",
+                "remove-reservation",
+                "999-BlocA-2026"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
